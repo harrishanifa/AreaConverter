@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-title" content="Keluasan">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a surveyor's field tool — clear, exact, no decoration
    IDEA: a survey plan sheet — blue ink on gridded paper, red boundary marks
    PICTURE: the input figure, large, with its unit, then every conversion as a ruled schedule
-   COLOUR and TYPE: plan-paper white, survey ink blue #123c69, boundary red #c8102e; Archivo + Plex Mono for figures
+   COLOUR and TYPE: plan-paper white, survey ink blue #123c69, boundary red #c8102e; Figtree throughout, tabular figures for numbers
    LAYOUT: one calm column, input on top, results below, stacks naturally on a phone */
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f9fb,#0b1622);--paper:light-dark(#ffffff,#111f2e);--ink:light-dark(#10253d,#e6eef7);
@@ -27,15 +27,17 @@
 --grid:light-dark(rgba(18,60,105,.06),rgba(143,184,230,.06));--red:light-dark(#c8102e,#ff6b7d);--chip:light-dark(#e9eff6,#1a2d42)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+body{font-variant-numeric:tabular-nums;letter-spacing:.005em}
+h1{letter-spacing:-.01em}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;min-height:100vh}
 .wrap{max-width:640px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px) 40px}
 header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 header svg{flex:none;width:44px;height:44px}
 header .ttl{flex:1}
 .lang{flex:none;display:flex;border:1.5px solid var(--blue);border-radius:999px;overflow:hidden;align-self:flex-start}
-.lang button{min-width:48px;min-height:40px;border:0;background:var(--paper);color:var(--blue);font:700 14px Archivo,system-ui,sans-serif;cursor:pointer}
+.lang button{min-width:48px;min-height:40px;border:0;background:var(--paper);color:var(--blue);font:700 14px Figtree,system-ui,sans-serif;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
 .lang button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 @media(max-width:420px){header{flex-wrap:wrap}header .ttl{flex:1 1 60%}}
@@ -45,43 +47,50 @@ h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.05;font-weight:800;colo
 .in{padding:20px 20px 18px;border-bottom:1.5px dashed var(--line)}
 label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
 .num{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--red);padding-bottom:4px}
-#val{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:500 clamp(32px,9vw,48px)/1.1 "IBM Plex Mono",ui-monospace,Consolas,monospace;padding:4px 0;outline:none}
+#val{flex:1;width:100%;border:0;background:transparent;color:var(--ink);font:500 clamp(32px,9vw,48px)/1.1 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:4px 0;outline:none}
 #val::placeholder{color:var(--line)}
 #clr{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--chip);color:var(--soft);font-size:22px;cursor:pointer}
 #clr:focus-visible,.unit:focus-visible,.row button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .multi{display:none;gap:10px;align-items:flex-end;flex-wrap:wrap;border-bottom:3px solid var(--red);padding-bottom:6px}
 .multi.on{display:flex}.num.off{display:none}
 .multi label{margin:0;font-size:13px}.multi div{flex:1 1 90px}
-.multi input{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 clamp(24px,6vw,32px)/1.2 "IBM Plex Mono",ui-monospace,Consolas,monospace;padding:4px 0;outline:none}
+.multi input{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 clamp(24px,6vw,32px)/1.2 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:4px 0;outline:none}
 .multi input:focus{border-color:var(--blue)}
 .grp{font-size:13px;color:var(--soft);font-weight:600;margin:14px 0 6px}
 .row.cmb{background:light-dark(#fdf3f4,#1d1a24)}
 .msg{min-height:20px;margin:6px 0 0;font-size:14px;color:var(--red)}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);pointer-events:none}
+#units{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:10px 44px 10px 16px;border:1.5px solid var(--blue);border-radius:8px;background:var(--paper);color:var(--ink);font:600 17px Figtree,system-ui,sans-serif;cursor:pointer;text-overflow:ellipsis}
+#units:hover{background:var(--chip)}
+#units:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#units optgroup{font-weight:700;color:var(--soft)}
+#units option{font-weight:500;color:var(--ink);background:var(--paper)}
 .units{display:flex;flex-wrap:wrap;gap:8px}
-.unit{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.unit{min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px Figtree,system-ui,sans-serif;cursor:pointer}
 .unit[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--paper)}
 .out{list-style:none;margin:0;padding:6px 0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:12px 20px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .name{font-size:14px;color:var(--soft);font-weight:600}
-.fig{grid-column:1;font:500 clamp(20px,5vw,26px)/1.2 "IBM Plex Mono",ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--ink)}
+.fig{grid-column:1;font:500 clamp(20px,5vw,26px)/1.2 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere;color:var(--ink)}
 .acts{grid-column:2;grid-row:1/3;display:flex;gap:6px}
-.row button{min-width:44px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--blue);font:600 14px Archivo,system-ui,sans-serif;cursor:pointer}
+.row button{min-width:44px;height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--blue);font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
 .row button:hover,.unit:hover{border-color:var(--blue)}
 .row button.ok{background:var(--blue);color:var(--paper);border-color:var(--blue)}
 .empty{padding:26px 20px;color:var(--soft);text-align:center}
 details{margin-top:22px;font-size:14px;color:var(--soft)}
 summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px}
 table{width:100%;border-collapse:collapse;margin-top:8px;background:var(--paper);border:1px solid var(--line)}
-td{padding:8px 10px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
-#inst{display:none;margin-top:16px;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-family:Figtree,system-ui,sans-serif;white-space:nowrap}
+#inst{display:none;margin-top:16px;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
 nav.tabs{display:flex;gap:0;margin:0 0 16px;border-bottom:1.5px solid var(--line)}
 nav.tabs a{flex:1;text-align:center;padding:12px 8px;min-height:44px;font-weight:700;color:var(--soft);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
 nav.tabs a[aria-current=page]{color:var(--blue);border-color:var(--red)}
 nav.tabs a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 [hidden]{display:none!important}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:14px}
-.flds input,#pts{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 24px/1.2 "IBM Plex Mono",ui-monospace,Consolas,monospace;padding:4px 0;outline:none}
+.flds input,#pts{width:100%;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 24px/1.2 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:4px 0;outline:none}
 .flds input:focus,#pts:focus{border-color:var(--blue)}
 .flds label{margin:0;font-size:13px}
 #pts{font-size:16px;line-height:1.6;border:1.5px solid var(--line);border-radius:4px;padding:8px 10px;min-height:150px;resize:vertical}
@@ -89,10 +98,10 @@ nav.tabs a:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
 .pv{position:relative;height:220px;border-bottom:1.5px dashed var(--line)}
 .pv>svg{position:absolute;inset:0;width:100%;height:100%}
 .res{padding:16px 20px}
-.big{font:500 clamp(30px,8vw,44px)/1.1 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.big{font:500 clamp(30px,8vw,44px)/1.1 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .big small{font-size:.45em;color:var(--soft);margin-left:6px}
-.sec{font:500 18px "IBM Plex Mono",ui-monospace,monospace;color:var(--soft);margin-top:4px}
-.go{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--blue);color:var(--paper);font:700 16px Archivo,system-ui,sans-serif;cursor:pointer}
+.sec{font:500 18px Figtree,system-ui,sans-serif;color:var(--soft);margin-top:4px}
+.go{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--blue);color:var(--paper);font:700 16px Figtree,system-ui,sans-serif;cursor:pointer}
 .go:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .go:disabled{opacity:.4;cursor:default}
 @media(max-width:420px){.res{padding:14px}}
@@ -130,8 +139,8 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
       </div>
       <div class="multi" id="multi"></div>
       <p class="msg" id="msg" role="status"></p>
-      <label id="ulab" data-t="from">Luas asal</label>
-      <div id="units" role="group" aria-labelledby="ulab"></div>
+      <label id="ulab" for="units" data-t="from">Luas asal</label>
+      <div class="sel"><select id="units"></select></div>
     </div>
     <ul class="out" id="out" aria-live="polite"></ul>
   </main>
@@ -169,7 +178,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
   <details>
     <summary data-t="fac">Faktor penukaran</summary>
     <table><tbody id="fac"></tbody></table>
-    <p data-t="note">Berdasarkan 1 kaki = 0.3048 m dan 1 ekar = 43,560 kp. Pole, rod dan perch ialah unit yang sama (16½ kaki). Nilai relung dan jemba mengikut amalan Kedah, Perlis dan Pulau Pinang; jemba juga dieja jempa atau dapoq.</p>
+    <p data-t="note">Berdasarkan 1 kaki = 0.3048 m dan 1 ekar = 43,560 kp. Pole, rod dan perch ialah unit yang sama (16½ kaki).</p>
   </details>
 
   <footer>Global Survey Consultant Sdn Bhd</footer>
@@ -183,50 +192,46 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     {id:'m2',  g:'met', name:L('Meter Persegi','Square Metre'),   short:L('m²'),  m2:1},
     {id:'ha',  g:'met', name:L('Hektar','Hectare'),               short:L('Ha','ha'),  m2:10000},
     {id:'km2', g:'met', name:L('Kilometer Persegi','Square Kilometre'), short:L('km²'), m2:1e6},
-    {id:'kp',  g:'imp', name:L('Kaki Persegi','Square Feet'),     short:L('kp','sq ft'),  m2:KP},
+    {id:'kp',  g:'imp', name:L('Kaki Persegi','Square Feet'),     short:L('kp','ft²'),  m2:KP},
     {id:'ek',  g:'imp', name:L('Ekar','Acre'),                    short:L(''),    m2:43560*KP},
     {id:'rd',  g:'imp', name:L('Rood'),                           short:L(''),    m2:10890*KP},
     {id:'pl',  g:'imp', name:L('Pole / Rod'),                     short:L('persegi','square'), m2:272.25*KP},
     {id:'rt',  g:'imp', name:L('Rantai Persegi','Square Chain'),  short:L('chain²',''), m2:4356*KP},
-    {id:'rl',  g:'trd', name:L('Relung'),                         short:L(''),    m2:30976*KP},
-    {id:'jb',  g:'trd', name:L('Jemba'),                          short:L('persegi','square'), m2:64*KP},
     {id:'arp', g:'cmb', name:L('Ekar · Rood · Pole','Acre · Rood · Pole'), short:L(''), cmb:true,
-       parts:[['a',L('Ekar','Acre'),43560*KP],['r',L('Rood'),10890*KP],['p',L('Pole'),272.25*KP]]},
-    {id:'rj',  g:'cmb', name:L('Relung · Jemba'),                 short:L(''), cmb:true,
-       parts:[['rl',L('Relung'),30976*KP],['jb',L('Jemba'),64*KP]]}
+       parts:[['a',L('Ekar','Acre'),43560*KP],['r',L('Rood'),10890*KP],['p',L('Pole'),272.25*KP]]}
   ];
-  const GROUPS = ['met','imp','trd','cmb'];
+  const GROUPS = ['met','imp','cmb'];
   const T = {
-    ms:{convT:'Penukar Keluasan', calcT:'Kalkulator Keluasan', sub:'Metrik, imperial dan unit tradisional', calcS:'Kira keluasan dari ukuran atau koordinat',
+    ms:{convT:'Penukar Keluasan', calcT:'Kalkulator Keluasan', sub:'Metrik dan imperial', calcS:'Kira keluasan dari ukuran atau koordinat',
         tabConv:'Penukar', tabCalc:'Kalkulator', shape:'Bentuk', lenU:'Unit panjang', area:'Keluasan', perim:'Perimeter',
         goBtn:'Guna dalam penukar', ptsL:'Koordinat (E, N)', ptsH:'Satu titik setiap baris, ikut susunan sempadan. Boleh tampal terus dari Excel.',
         sh:{rect:'Segi empat tepat', tri:'Segi tiga (tapak × tinggi)', heron:'Segi tiga (3 sisi)', trap:'Trapezium', circ:'Bulatan', poly:'Koordinat'},
         f:{L:'Panjang', W:'Lebar', b:'Tapak', h:'Tinggi', a:'Sisi a', b2:'Sisi b', c:'Sisi c', p1:'Sisi selari 1', p2:'Sisi selari 2', r:'Jejari'},
         lu:{m:'Meter', ft:'Kaki', ch:'Rantai', lk:'Ling'},
         eTri:'Sisi ini tidak membentuk segi tiga', ePts:'Perlu sekurang-kurangnya 3 titik', eLine:'Baris tidak sah:', eNeed:'Masukkan semua ukuran', val:'Nilai', from:'Luas asal',
-        met:'Metrik', imp:'Imperial', trd:'Tradisional', cmb:'Gabungan',
+        met:'Metrik', imp:'Imperial', cmb:'Gabungan',
         empty:'Masukkan nilai untuk melihat penukaran.', bad:'Sila masukkan nombor yang sah',
         copy:'Salin', use:'Guna', fail:'Gagal', clr:'Kosongkan', copyA:'Salin', useA:'sebagai nilai asal',
         inst:'Pasang aplikasi pada peranti ini', fac:'Faktor penukaran',
-        note:'Berdasarkan 1 kaki = 0.3048 m dan 1 ekar = 43,560 kp. Pole, rod dan perch ialah unit yang sama (16½ kaki). Nilai relung dan jemba mengikut amalan Kedah, Perlis dan Pulau Pinang; jemba juga dieja jempa atau dapoq.',
+        note:'Berdasarkan 1 kaki = 0.3048 m dan 1 ekar = 43,560 kp. Pole, rod dan perch ialah unit yang sama (16½ kaki).',
         rows:[['1 Hektar','10,000 m² = 2.4710538 ekar'],['1 Ekar','43,560 kp = 4 rood = 160 pole'],['1 Ekar','4,046.8564 m²'],
           ['1 Rood','40 pole = 10,890 kp'],['1 Pole / Rod (persegi)','272.25 kp'],['1 Rantai persegi','4,356 kp = 0.1 ekar'],
-          ['1 Relung','484 jemba = 30,976 kp'],['1 Jemba (persegi)','64 kp (8 × 8 kaki)'],['1 m²','10.7639104 kp'],['1 km²','100 Ha']]},
-    en:{convT:'Area Converter', calcT:'Area Calculator', sub:'Metric, imperial and traditional units', calcS:'Work out area from dimensions or coordinates',
+['1 m²','10.7639104 kp'],['1 km²','100 Ha']]},
+    en:{convT:'Area Converter', calcT:'Area Calculator', sub:'Metric and imperial', calcS:'Work out area from dimensions or coordinates',
         tabConv:'Converter', tabCalc:'Calculator', shape:'Shape', lenU:'Length unit', area:'Area', perim:'Perimeter',
         goBtn:'Use in converter', ptsL:'Coordinates (E, N)', ptsH:'One point per line, in boundary order. You can paste straight from Excel.',
         sh:{rect:'Rectangle', tri:'Triangle (base × height)', heron:'Triangle (3 sides)', trap:'Trapezium', circ:'Circle', poly:'Coordinates'},
         f:{L:'Length', W:'Width', b:'Base', h:'Height', a:'Side a', b2:'Side b', c:'Side c', p1:'Parallel side 1', p2:'Parallel side 2', r:'Radius'},
         lu:{m:'Metre', ft:'Feet', ch:'Chain', lk:'Link'},
         eTri:'These sides do not form a triangle', ePts:'At least 3 points are needed', eLine:'Invalid line:', eNeed:'Enter all dimensions', val:'Value', from:'Convert from',
-        met:'Metric', imp:'Imperial', trd:'Traditional', cmb:'Combined',
+        met:'Metric', imp:'Imperial', cmb:'Combined',
         empty:'Enter a value to see the conversions.', bad:'Please enter a valid number',
         copy:'Copy', use:'Use', fail:'Failed', clr:'Clear', copyA:'Copy', useA:'as the input value',
         inst:'Install app on this device', fac:'Conversion factors',
-        note:'Based on 1 ft = 0.3048 m and 1 acre = 43,560 sq ft. Pole, rod and perch are the same unit (16½ ft). Relung and jemba follow Kedah, Perlis and Penang practice; jemba is also spelled jempa or dapoq.',
-        rows:[['1 Hectare','10,000 m² = 2.4710538 acres'],['1 Acre','43,560 sq ft = 4 roods = 160 poles'],['1 Acre','4,046.8564 m²'],
-          ['1 Rood','40 poles = 10,890 sq ft'],['1 Square pole / rod','272.25 sq ft'],['1 Square chain','4,356 sq ft = 0.1 acre'],
-          ['1 Relung','484 jemba = 30,976 sq ft'],['1 Square jemba','64 sq ft (8 × 8 ft)'],['1 m²','10.7639104 sq ft'],['1 km²','100 ha']]}
+        note:'Based on 1 ft = 0.3048 m and 1 acre = 43,560 ft². Pole, rod and perch are the same unit (16½ ft).',
+        rows:[['1 Hectare','10,000 m² = 2.4710538 acres'],['1 Acre','43,560 ft² = 4 roods = 160 poles'],['1 Acre','4,046.8564 m²'],
+          ['1 Rood','40 poles = 10,890 ft²'],['1 Square pole / rod','272.25 ft²'],['1 Square chain','4,356 ft² = 0.1 acre'],
+['1 m²','10.7639104 ft²'],['1 km²','100 ha']]}
   };
   let lang = 'ms';
   try { const sl = localStorage.getItem('ak_lang'); if (sl === 'en' || sl === 'ms') lang = sl; } catch(e){}
@@ -237,6 +242,27 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
   const byId = id => U.find(u => u.id === id);
   const lab = u => u.short[lang] ? `${nm(u)} (${u.short[lang]})` : nm(u);
   let from = 'm2';
+
+  // Thousands separators while typing
+  const commas = s => {
+    s = String(s); if (/e/i.test(s)) return s;
+    const neg = s.trim().startsWith('-'); s = s.replace(/[^\d.]/g,'');
+    const i = s.indexOf('.');
+    let a = i < 0 ? s : s.slice(0,i); const b = i < 0 ? null : s.slice(i+1).replace(/\./g,'');
+    a = a.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',');
+    return (neg?'-':'') + a + (b !== null ? '.'+b : '');
+  };
+  const fmtIn = el => {
+    const pos = el.selectionStart, nv = commas(el.value);
+    if (nv === el.value) return;
+    const before = pos == null ? null : el.value.slice(0,pos).replace(/[^\d.]/g,'').length;
+    el.value = nv;
+    if (before == null) return;
+    let n = 0, k = 0;
+    if (before === 0) k = nv.startsWith('-') && pos > 0 ? 1 : 0;
+    else for (; k < nv.length && n < before; k++) if (/[\d.]/.test(nv[k])) n++;
+    try { el.setSelectionRange(k,k); } catch(e){}
+  };
 
   const store = {
     get(k){try{return localStorage.getItem(k)}catch(e){return null}},
@@ -276,9 +302,9 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
     $('clr').setAttribute('aria-label', t('clr'));
     for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.dataset.l === lang);
-    units.innerHTML = GROUPS.map(g => `<p class="grp">${t(g)}</p><div class="units">` +
-      U.filter(u => u.g === g).map(u =>
-        `<button type="button" class="unit" data-u="${u.id}" aria-pressed="false">${lab(u)}</button>`).join('') + '</div>').join('');
+    units.innerHTML = GROUPS.map(g => `<optgroup label="${t(g)}">` +
+      U.filter(u => u.g === g).map(u => `<option value="${u.id}">${lab(u)}</option>`).join('') + '</optgroup>').join('');
+    units.value = from;
     $('fac').innerHTML = t('rows').map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
     for (const l of multi.querySelectorAll('label')){
       const i = +$(l.htmlFor).dataset.i; l.textContent = byId(from).parts[i][1][lang];
@@ -299,7 +325,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
 
   function buildMulti(u, values){
     multi.innerHTML = u.parts.map(([k,n],i) =>
-      `<div><label for="mp-${k}">${n[lang]}</label><input id="mp-${k}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="0" value="${values && values[i] != null ? String(values[i]).replace(/[^\d.\-]/g,'') : ''}"></div>`).join('');
+      `<div><label for="mp-${k}">${n[lang]}</label><input id="mp-${k}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="0" value="${values && values[i] != null ? commas(values[i]) : ''}"></div>`).join('');
   }
 
   // Read the input as m²; returns null (empty), NaN (invalid) or a number
@@ -323,7 +349,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
   }
 
   function render(){
-    for (const b of units.querySelectorAll('.unit')) b.setAttribute('aria-pressed', b.dataset.u === from);
+    units.value = from;
     const src = byId(from);
     num.classList.toggle('off', !!src.cmb); multi.classList.toggle('on', !!src.cmb);
     save();
@@ -364,19 +390,18 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     (u.cmb ? multi.querySelector('input') : val).focus({preventScroll:true});
   }
 
-  units.addEventListener('click', e => {
-    const b = e.target.closest('.unit'); if (!b) return;
+  units.addEventListener('change', () => {
     // keep the same area when switching units
-    const base = readInput();
-    const u = byId(b.dataset.u);
+    const prev = from, base = readInput();
+    const u = byId(units.value);
     if (typeof base === 'number' && !Number.isNaN(base)){
       if (u.cmb){ const sp = split(base, u.parts); selectUnit(u.id, sp.res.map(p => (sp.neg?-1:1)*p.v)); return; }
-      if (byId(from).cmb){ val.value = plain(base / u.m2); }
+      if (byId(from).cmb){ val.value = commas(plain(base / u.m2)); }
     }
     selectUnit(u.id);
   });
-  val.addEventListener('input', render);
-  multi.addEventListener('input', render);
+  val.addEventListener('input', () => { fmtIn(val); render(); });
+  multi.addEventListener('input', e => { if (e.target.matches('input')) fmtIn(e.target); render(); });
   $('clr').addEventListener('click', () => { val.value=''; render(); val.focus(); });
 
   out.addEventListener('click', async e => {
@@ -390,18 +415,18 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     const g = e.target.closest('[data-use]');
     if (!g) return;
     if (g.dataset.parts) selectUnit(g.dataset.use, g.dataset.parts.split('|'));
-    else { val.value = g.dataset.v; selectUnit(g.dataset.use); }
+    else { val.value = commas(g.dataset.v); selectUnit(g.dataset.use); }
   });
 
   const sv = store.get('ak_val'), sf = store.get('ak_from');
-  val.value = sv !== null ? sv : '1';
+  val.value = sv !== null ? commas(sv) : '1';
   if (sf && byId(sf)) from = sf;
 
 
   // ---------- Area calculator ----------
   const LU = [ {id:'m',m:1,au:'m2'}, {id:'ft',m:0.3048,au:'kp'}, {id:'ch',m:20.1168,au:'rt'}, {id:'lk',m:0.201168,au:'m2'} ];
   const SH = { rect:['L','W'], tri:['b','h'], heron:['a','b2','c'], trap:['p1','p2','h'], circ:['r'], poly:null };
-  const auLab = {m:'m²', ft:{ms:'kp',en:'sq ft'}, ch:{ms:'rantai²',en:'chain²'}, lk:{ms:'ling²',en:'link²'}};
+  const auLab = {m:'m²', ft:{ms:'kp',en:'ft²'}, ch:{ms:'rantai²',en:'chain²'}, lk:{ms:'ling²',en:'link²'}};
   let shape = 'rect', lunit = 'm', cRes = null, view = 'conv';
   const cv = {}; // field values per shape
   try { Object.assign(cv, JSON.parse(localStorage.getItem('ak_calc') || '{}')); } catch(e){}
@@ -498,7 +523,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     if (!cRes) return;
     // hand over in the matching area unit when one exists, else m²
     const id = cRes.au, value = id === 'm2' ? cRes.m2 : cRes.A;
-    val.value = plain(value); from = id;
+    val.value = commas(plain(value)); from = id;
     location.hash = 'penukar';
     setView('conv'); selectUnit(id);
   });
