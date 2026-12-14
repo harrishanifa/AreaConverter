@@ -61,9 +61,9 @@ label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin-bott
 .msg{min-height:20px;margin:6px 0 0;font-size:14px;color:var(--red)}
 .sel{position:relative}
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:9px;height:9px;margin-top:-7px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);pointer-events:none}
-#units{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:10px 44px 10px 16px;border:1.5px solid var(--blue);border-radius:8px;background:var(--paper);color:var(--ink);font:600 17px Figtree,system-ui,sans-serif;cursor:pointer;text-overflow:ellipsis}
-#units:hover{background:var(--chip)}
-#units:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#units,#sc,#gu,#ps{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:10px 44px 10px 16px;border:1.5px solid var(--blue);border-radius:8px;background:var(--paper);color:var(--ink);font:600 17px Figtree,system-ui,sans-serif;cursor:pointer;text-overflow:ellipsis}
+#units:hover,#sc:hover,#gu:hover,#ps:hover{background:var(--chip)}
+#units:focus-visible,#sc:focus-visible,#gu:focus-visible,#ps:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #units optgroup{font-weight:700;color:var(--soft)}
 #units option{font-weight:500;color:var(--ink);background:var(--paper)}
 .units{display:flex;flex-wrap:wrap;gap:8px}
@@ -126,6 +126,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
   <nav class="tabs" aria-label="Halaman">
     <a href="#penukar" id="tab-conv" data-t="tabConv">Penukar</a>
     <a href="#kalkulator" id="tab-calc" data-t="tabCalc">Kalkulator</a>
+    <a href="#skala" id="tab-scale" data-t="tabScale">Skala</a>
   </nav>
 
   <section id="v-conv">
@@ -173,6 +174,31 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     </div>
   </section>
 
+  <section id="v-scale" hidden>
+    <div class="sheet">
+      <div class="in">
+        <div class="flds"><div><label for="scN" data-t="scL">Skala pelan  1 :</label><input id="scN" inputmode="decimal" autocomplete="off" placeholder="1,000"></div></div>
+        <div class="units" id="smode" role="group" style="margin-top:14px"></div>
+        <div class="flds"><div><label for="sv" id="svl"></label><input id="sv" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+        <div id="guw" style="margin-top:14px"><label for="gu" data-t="guL">Unit</label><div class="sel"><select id="gu"></select></div></div>
+        <details>
+          <summary data-t="pcT">Semakan saiz cetakan</summary>
+          <p class="hint" id="pk"></p>
+          <label for="ps" data-t="psL">Saiz kertas</label>
+          <div class="sel"><select id="ps"></select></div>
+          <div class="flds"><div><label for="pm" data-t="pmL">Sisi panjang diukur (mm)</label><input id="pm" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+        </details>
+      </div>
+      <div class="res" aria-live="polite">
+        <label id="rl"></label>
+        <div class="big" id="sbig">–</div>
+        <div class="sec" id="s1"></div>
+        <p class="msg" id="smsg"></p>
+        <p class="hint" data-t="sHint"></p>
+      </div>
+    </div>
+  </section>
+
   <button id="inst" type="button" data-t="inst">Pasang aplikasi pada peranti ini</button>
 
   <details>
@@ -203,7 +229,13 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
   const GROUPS = ['met','imp','cmb'];
   const T = {
     ms:{convT:'Penukar Keluasan', calcT:'Kalkulator Keluasan', sub:'Metrik dan imperial', calcS:'Kira keluasan dari ukuran atau koordinat',
-        tabConv:'Penukar', tabCalc:'Kalkulator', shape:'Bentuk', lenU:'Unit panjang', area:'Keluasan', perim:'Perimeter',
+        tabConv:'Penukar', tabCalc:'Kalkulator', tabScale:'Skala', scaleT:'Semakan Skala Pelan', scaleS:'Panjang pembaris pada pelan bercetak', scL:'Skala pelan  1 :', guL:'Unit jarak di tanah',
+        pcT:'Semakan saiz cetakan', psL:'Saiz kertas', pmL:'Sisi panjang kertas diukur (mm)',
+        sHint:'Panjang kertas = jarak di tanah ÷ skala. Cetak pada 100% (Actual size), bukan Fit to page.',
+        S:{mode:{gp:'Tanah → Kertas', pg:'Kertas → Tanah'}, vG:'Jarak di tanah (seperti pada pelan)', vP:'Panjang diukur pada kertas (mm)',
+          gu:{m:'Meter',km:'Kilometer',ft:'Kaki',ch:'Rantai'}, noPs:'Tidak diketahui', rP:'Ukur pada kertas', rG:'Jarak di tanah', badN:'Masukkan skala yang sah',
+          pk:'Sisi panjang {p} sepatutnya {n} mm. Jika cetakan mungkin diskalakan, ukur dengan pembaris dan masukkan di bawah.',
+          pm:'Cetakan {x}% daripada saiz asal. Nilai pembaris sudah dilaraskan.'}, shape:'Bentuk', lenU:'Unit panjang', area:'Keluasan', perim:'Perimeter',
         goBtn:'Guna dalam penukar', ptsL:'Koordinat (E, N)', ptsH:'Satu titik setiap baris, ikut susunan sempadan. Boleh tampal terus dari Excel.',
         sh:{rect:'Segi empat tepat', tri:'Segi tiga (tapak × tinggi)', heron:'Segi tiga (3 sisi)', trap:'Trapezium', circ:'Bulatan', poly:'Koordinat'},
         f:{L:'Panjang', W:'Lebar', b:'Tapak', h:'Tinggi', a:'Sisi a', b2:'Sisi b', c:'Sisi c', p1:'Sisi selari 1', p2:'Sisi selari 2', r:'Jejari'},
@@ -218,7 +250,13 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
           ['1 Rood','40 pole = 10,890 kp'],['1 Pole / Rod (persegi)','272.25 kp'],['1 Rantai persegi','4,356 kp = 0.1 ekar'],
 ['1 m²','10.7639104 kp'],['1 km²','100 Ha']]},
     en:{convT:'Area Converter', calcT:'Area Calculator', sub:'Metric and imperial', calcS:'Work out area from dimensions or coordinates',
-        tabConv:'Converter', tabCalc:'Calculator', shape:'Shape', lenU:'Length unit', area:'Area', perim:'Perimeter',
+        tabConv:'Converter', tabCalc:'Calculator', tabScale:'Scale', scaleT:'Plan Scale Check', scaleS:'Ruler length on a printed plan', scL:'Plan scale  1 :', guL:'Ground distance unit',
+        pcT:'Print size check', psL:'Paper size', pmL:'Measured long edge (mm)',
+        sHint:'Paper length = ground distance ÷ scale. Print at 100% (Actual size), not Fit to page.',
+        S:{mode:{gp:'Ground → Paper', pg:'Paper → Ground'}, vG:'Ground distance (as shown on plan)', vP:'Length measured on paper (mm)',
+          gu:{m:'Metre',km:'Kilometre',ft:'Feet',ch:'Chain'}, noPs:'Not known', rP:'Measure on paper', rG:'Ground distance', badN:'Enter a valid scale',
+          pk:'The long edge of {p} should be {n} mm. If the print may have been scaled, measure it with a ruler and enter it below.',
+          pm:'Print is {x}% of the original size. Ruler value is already adjusted.'}, shape:'Shape', lenU:'Length unit', area:'Area', perim:'Perimeter',
         goBtn:'Use in converter', ptsL:'Coordinates (E, N)', ptsH:'One point per line, in boundary order. You can paste straight from Excel.',
         sh:{rect:'Rectangle', tri:'Triangle (base × height)', heron:'Triangle (3 sides)', trap:'Trapezium', circ:'Circle', poly:'Coordinates'},
         f:{L:'Length', W:'Width', b:'Base', h:'Height', a:'Side a', b2:'Side b', c:'Side c', p1:'Parallel side 1', p2:'Parallel side 2', r:'Radius'},
@@ -301,6 +339,7 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     if (typeof setView === 'function'){ setView(view, true); if (view === 'calc'){ drawCalcChips(); renderCalc(); } }
     for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
     $('clr').setAttribute('aria-label', t('clr'));
+    drawScale(); if (view === 'scale') renderScale();
     for (const b of document.querySelectorAll('#lang button')) b.setAttribute('aria-pressed', b.dataset.l === lang);
     units.innerHTML = GROUPS.map(g => `<optgroup label="${t(g)}">` +
       U.filter(u => u.g === g).map(u => `<option value="${u.id}">${lab(u)}</option>`).join('') + '</optgroup>').join('');
@@ -528,24 +567,76 @@ footer{margin-top:20px;font-size:13px;color:var(--soft);text-align:center}
     setView('conv'); selectUnit(id);
   });
 
+  // ---------- Plan scale (ruler check) ----------
+  const GU = {m:1, km:1000, ft:0.3048, ch:20.1168};
+  const PS = {A0:[1189,841], A1:[841,594], A2:[594,420], A3:[420,297], A4:[297,210]};
+  let sd = {sc:'', scN:'', mode:'gp', v:'', gu:'m', ps:'', pm:''};
+  try { Object.assign(sd, JSON.parse(store.get('ak_scale') || '{}')); } catch(e){}
+  if (!sd.scN && sd.sc && sd.sc !== 'x') sd.scN = sd.sc;
+  if (!sd.scN) sd.scN = '1000';
+  const nf3 = n => n.toLocaleString('en-MY',{minimumFractionDigits:3,maximumFractionDigits:3});
+  const nf = (n,d) => n.toLocaleString('en-MY',{minimumFractionDigits:0,maximumFractionDigits:d});
+
+  function drawScale(){
+    const g = t('S'), gp = sd.mode === 'gp';
+    $('scN').value = commas(sd.scN);
+    $('smode').innerHTML = ['gp','pg'].map(k => `<button type="button" class="unit" data-m="${k}" aria-pressed="${k===sd.mode}">${g.mode[k]}</button>`).join('');
+    $('svl').textContent = gp ? g.vG : g.vP; $('sv').value = commas(sd.v);
+    $('rl').textContent = gp ? g.rP : g.rG;
+    $('guw').hidden = !gp;
+    $('gu').innerHTML = Object.keys(GU).map(k => `<option value="${k}">${g.gu[k]}</option>`).join(''); $('gu').value = sd.gu;
+    $('ps').innerHTML = `<option value="">${g.noPs}</option>` + Object.entries(PS).map(([k,[a,b]]) => `<option value="${k}">${k} · ${a} × ${b} mm</option>`).join('');
+    if (!PS[sd.ps]) sd.ps = ''; $('ps').value = sd.ps; $('pm').value = commas(sd.pm);
+  }
+
+  function renderScale(){
+    store.set('ak_scale', JSON.stringify(sd));
+    const g = t('S'), N = parse(sd.scN), v = parse(sd.v), nom = PS[sd.ps] && PS[sd.ps][0], meas = parse(sd.pm);
+    let k = 1;
+    $('pk').textContent = nom ? g.pk.replace('{p}', sd.ps).replace('{n}', nom) : '';
+    if (nom && meas > 0){ k = meas / nom; $('pk').textContent = g.pm.replace('{x}', nf(k*100,2)); }
+    const clear = m => { $('sbig').textContent = '–'; $('s1').textContent = ''; $('smsg').textContent = m || ''; };
+    if (N === null) return clear();
+    if (!(N > 0)) return clear(g.badN);
+    if (v === null) return clear();
+    if (Number.isNaN(v) || v < 0) return clear(t('bad'));
+    $('smsg').textContent = '';
+    if (sd.mode === 'gp'){
+      const mm = v * GU[sd.gu] * 1000 / N * k;
+      $('sbig').innerHTML = `${nf3(mm)}<small>mm</small>`;
+      $('s1').textContent = `${nf3(mm/10)} cm`;
+    } else {
+      const gm = v / k * N / 1000;
+      const ti = Math.round(gm / 0.0254 * 1000) / 1000, ft = Math.floor(ti / 12 + 1e-9);
+      $('sbig').innerHTML = `${nf3(gm)}<small>m</small>`;
+      $('s1').textContent = `${nf(ft,0)} ${lang==='ms'?'kaki':'ft'}  ${nf3(ti - ft*12)} ${lang==='ms'?'inci':'in'}`;
+    }
+  }
+
+  $('scN').addEventListener('input', e => { fmtIn(e.target); sd.scN = e.target.value; renderScale(); });
+  $('smode').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; sd.mode = b.dataset.m; sd.v = ''; drawScale(); renderScale(); });
+  $('sv').addEventListener('input', e => { fmtIn(e.target); sd.v = e.target.value; renderScale(); });
+  $('gu').addEventListener('change', e => { sd.gu = e.target.value; renderScale(); });
+  $('ps').addEventListener('change', e => { sd.ps = e.target.value; renderScale(); });
+  $('pm').addEventListener('input', e => { fmtIn(e.target); sd.pm = e.target.value; renderScale(); });
+
   function setView(v, quiet){
     view = v;
-    $('v-conv').hidden = v !== 'conv'; $('v-calc').hidden = v !== 'calc';
-    $('tab-conv').setAttribute('aria-current', v === 'conv' ? 'page' : 'false');
-    $('tab-calc').setAttribute('aria-current', v === 'calc' ? 'page' : 'false');
-    $('h1').textContent = t(v === 'conv' ? 'convT' : 'calcT');
-    $('sub').textContent = t(v === 'conv' ? 'sub' : 'calcS');
+    $('v-conv').hidden = v !== 'conv'; $('v-calc').hidden = v !== 'calc'; $('v-scale').hidden = v !== 'scale';
+    for (const k of ['conv','calc','scale']) $('tab-'+k).setAttribute('aria-current', v === k ? 'page' : 'false');
+    const [a, b] = {conv:['convT','sub'], calc:['calcT','calcS'], scale:['scaleT','scaleS']}[v];
+    $('h1').textContent = t(a); $('sub').textContent = t(b); document.title = t(a);
     $('fac').closest('details').hidden = v !== 'conv';
-    document.title = t(v === 'conv' ? 'convT' : 'calcT');
     if (v === 'calc' && !quiet){ drawCalcChips(); renderCalc(); }
+    if (v === 'scale' && !quiet){ drawScale(); renderScale(); }
   }
-  const route = () => setView(location.hash === '#kalkulator' ? 'calc' : 'conv');
+  const route = () => setView(location.hash === '#kalkulator' ? 'calc' : location.hash === '#skala' ? 'scale' : 'conv');
   window.addEventListener('hashchange', route);
 
   if (byId(from).cmb){ let vs=null; try{vs=JSON.parse(store.get('ak_cmb_'+from)||'null')}catch(e){} buildMulti(byId(from), vs); }
   render();
   applyLang();
-  drawCalcChips(); route(); if (view === 'calc') renderCalc();
+  drawCalcChips(); route(); if (view === 'calc') renderCalc(); if (view === 'scale') renderScale();
 
   // PWA: offline support and install button (only where the browser allows it)
   try {
